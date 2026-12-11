@@ -4,6 +4,14 @@ Release notes for each package version.  A `v<version>` tag publishes the
 section of the same version as its GitHub release notes; the build fails
 when that section is missing.
 
+## 0.3.1-3 - 2026-12-11
+
+- The package depends on SharedUnixLibrary, which SSHd needs to start
+  and which is not in every ROM.
+- The README no longer says that RISC OS errors go to stderr: RISC OS
+  has one output stream, so they arrive on stdout with the rest of the
+  output; the exit status of 1 is what marks them.
+
 ## 0.3.1-2 - 2026-11-16
 
 - Packaging only: the maintainer address is cr@23bit.net, and each
