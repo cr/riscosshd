@@ -24,8 +24,8 @@ a key, and with it gets the same full control.
 ## Installation
 
 SSHd needs RISC OS 5 (tested on 5.27 and 5.31, see `docs/systems.md`), a
-configured network connection, and the CryptRandom module, which the
-package pulls in.  The server listens on TCP port 22; if the machine sits
+configured network connection, and the CryptRandom and
+SharedUnixLibrary modules, which the package pulls in.  The server listens on TCP port 22; if the machine sits
 behind a router or an emulator's NAT, forward that port to reach it from
 outside.
 
@@ -37,7 +37,8 @@ outside.
        https://cr.github.io/riscosshd/pkg/index
 
 2. Find **SSHd** in the Network section (or search for it), click
-   **Install**, and accept CryptRandom as a dependency.
+   **Install**, and accept CryptRandom and SharedUnixLibrary as
+   dependencies.
 3. PackMan offers to run SSHd at startup, because the package carries the
    `Run` component flag.  Accept it for a server that is there after every
    boot; it can be changed later in PackMan's component settings or in
@@ -60,14 +61,17 @@ outside.
 4. Install the CryptRandom module (PackMan, package "CryptRandom"); `!Run`
    loads `System:Modules.CryptRand` and SSHd refuses to start without it,
    since every key and nonce comes from it.
-5. To run it at startup, drag `!SSHd` into Configure > Boot > Run.
+5. Install the SharedUnixLibrary module (PackMan, package
+   "SharedUnixLibrary") unless the ROM has version 1.07 or later; the
+   program cannot start without it.
+6. To run it at startup, drag `!SSHd` into Configure > Boot > Run.
 
 ### From source
 
 `make` builds the package in a GCCSDK container (see "Building"), and
 `make install` copies `build/!SSHd` into a local RPCEmu's HostFS
 (`docs/rpcemu.md` has the port-forwarding setup).  Install CryptRandom
-inside the emulator with PackMan.
+and SharedUnixLibrary inside the emulator with PackMan.
 
 ### First start
 
@@ -131,7 +135,9 @@ already taken by another server (or a second copy of SSHd, which reports
 itself in a box and exits), or a network stack that is not up yet.  A
 failed start keeps the icon on the bar with the log window open rather
 than showing an error box, so a boot sequence that runs `!SSHd` never
-stalls on it.
+stalls on it.  The exception is a missing SharedUnixLibrary module:
+the program cannot start without it, so there is no icon and no log,
+only an error box saying it requires version 1.07 of that module.
 
 ### Removing
 

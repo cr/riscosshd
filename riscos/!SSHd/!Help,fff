@@ -146,6 +146,10 @@ window opens with the reason, and Quit removes it; nothing blocks a boot
 sequence that runs !SSHd.  A refused login is logged with its reason
 (wrong user name, or a key that is not authorized).
 
+If instead an error box says SSHd requires the SharedUnixLibrary module,
+install it with PackMan (package SharedUnixLibrary); without it the
+program cannot start at all.
+
 After upgrading the package, Quit the running !SSHd and run the new one;
 the Info window shows which version is running.
 

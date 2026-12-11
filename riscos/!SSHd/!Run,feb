@@ -7,6 +7,8 @@ IconSprites <SSHd$Dir>.!Sprites
 | Missing modules are reported by the server in its log window, not with an
 | error box, so that running !SSHd from the boot sequence never stalls it.
 RMEnsure CryptRandom 0.00 IfThere System:Modules.CryptRand Then RMLoad System:Modules.CryptRand
+| SharedUnixLibrary (a package dependency) is loaded by UnixLib itself at
+| startup, from System:Modules.SharedULib, with an error box if missing.
 | UnixLib: no filename suffix swapping, keep our RISC OS paths as they are
 Set UnixEnv$sshd$sfix ""
 WimpSlot -min 2048K -max 2048K

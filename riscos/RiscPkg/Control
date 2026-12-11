@@ -15,5 +15,5 @@ Description: SSH and SFTP server for remote access
  MIT licensed; includes libssh (LGPL 2.1) and mbedTLS (Apache 2.0), see
  RiscPkg.Copyright.
 Homepage: https://github.com/cr/riscosshd
-Depends: CryptRandom
+Depends: CryptRandom, SharedUnixLibrary
 Components: Apps.Network.!SSHd (Movable LookAt Run)
