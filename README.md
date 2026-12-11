@@ -10,7 +10,8 @@ for `ssh-copy-id`.  `ssh host '*Cat'` runs a command,
 an import that logs in to another machine and fetches its public keys.
 
 Status: version 0.3.1, tested on RISC OS 5.27 in RPCEmu and 5.31 on a
-Raspberry Pi (RISC OS Direct), and installable through PackMan.  See "Roadmap".
+Raspberry Pi (RISC OS Direct), and in RISC OS Open's PackMan repository.
+See "Roadmap".
 
 **Security model.**  Any key listed in `Choices:SSHd.authkeys` has full
 control of the machine: every `*command`, and over SFTP every filing
@@ -31,11 +32,8 @@ outside.
 
 ### With PackMan (recommended)
 
-1. Open PackMan, choose **Sources...** from its menu, add this line and
-   click **Update lists**:
-
-       https://cr.github.io/riscosshd/pkg/index
-
+1. Open PackMan and click **Update lists**.  SSHd is in RISC OS Open's
+   package repository, which PackMan reads by default.
 2. Find **SSHd** in the Network section (or search for it), click
    **Install**, and accept CryptRandom and SharedUnixLibrary as
    dependencies.
@@ -47,6 +45,13 @@ outside.
    the running SSHd from its icon bar menu before installing an upgrade,
    then start the new one.  Settings and keys live in `Choices:SSHd` and
    survive upgrades and removal.
+
+RISC OS Open picks up a new release overnight.  To get releases straight
+away, or if SSHd is missing from your lists, add this project's own index
+as a fallback: choose **Sources...** from PackMan's menu, add this line
+and click **Update lists**:
+
+    https://cr.github.io/riscosshd/pkg/index
 
 ### By hand
 
@@ -218,16 +223,13 @@ the component flags `(Movable LookAt Run)` let PackMan offer to run
 `!SSHd` at boot.
 
 A tag `v<version>` matching that field publishes the zip as a GitHub
-release and the PackMan index on GitHub Pages; "Releasing" in
-`CONTRIBUTING.md` has the steps.  Builds that are not a release show their
+release, and the PackMan index and the pointer file RISC OS Open reads
+on GitHub Pages; "Releasing" in `CONTRIBUTING.md` has the steps.  Builds that are not a release show their
 `git describe` in the Info window.
 
 ## Roadmap
 
-1. Get the package into RISC OS Open's PackMan repository, so it needs
-   no extra source in PackMan.  Each release publishes the pointer file
-   ROOL reads for that (see "Releasing" in `CONTRIBUTING.md`).
-2. Window-size and colour handling for the TaskWindow session.
+1. Window-size and colour handling for the TaskWindow session.
 
 ## Licence
 
