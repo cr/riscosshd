@@ -156,7 +156,9 @@ line of an Obey file: control characters other than tab and more than
 1000 characters are refused, and Obey substitutes `%0`..`%9` (with
 nothing) and `%%` (with `%`) before the command runs.  The exit status is
 0 when the command completed and 1 when it raised a RISC OS error or was
-interrupted; refusals and errors go to stderr.  A child that prints
+interrupted.  RISC OS has no separate error stream, so a command's
+errors arrive on stdout with the rest of its output; only SSHd's own
+refusals go to stderr.  A child that prints
 faster than the client reads is suspended until it catches up.  If the
 server itself dies with a fatal error, any children keep running and
 show in the Task Manager as "SSH" followed by the client's address and
